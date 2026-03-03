@@ -2,24 +2,21 @@ enum Color
 {
   RED = 0,
   BLUE = 1,
-  GREEN = 2,
-  YELLOW = 3
+  GREEN = 2
 };
 
 enum LedPin
 {
   RED_LED_PIN = 0,
   BLUE_LED_PIN = 1,
-  GREEN_LED_PIN = 2,
-  YELLOW_LED_PIN = 3
+  GREEN_LED_PIN = 2
 };
 
 enum ButtonPin
 {
   RED_BUTTON_PIN = 4,
   BLUE_BUTTON_PIN = 5,
-  GREEN_BUTTON_PIN = 6,
-  YELLOW_BUTTON_PIN = 7
+  GREEN_BUTTON_PIN = 6
 };
 
 struct ColorMapping
@@ -29,8 +26,8 @@ struct ColorMapping
   int tone_frequency;
 };
 
-const int BUZZER_PIN = 8;
-const int COLOR_COUNT = 4;
+const int BUZZER_PIN = 7;
+const int COLOR_COUNT = 3;
 const int INPUT_DEBOUNCE_MS = 50;
 const int STEP_DELAY_MS = 180;
 const int SUCCESS_TONE_DURATION_MS = 120;
@@ -38,7 +35,6 @@ const int SUCCESS_TONE_DURATION_MS = 120;
 const int FREQ_RED = 500;
 const int FREQ_BLUE = 300;
 const int FREQ_GREEN = 400;
-const int FREQ_YELLOW = 600;
 const int FREQ_FAIL_1 = 500;
 const int FREQ_FAIL_2 = 400;
 const int FREQ_FAIL_3 = 300;
@@ -52,8 +48,7 @@ int sequence_length = 0;
 const ColorMapping COLOR_MAPPINGS[COLOR_COUNT] = {
     {RED_LED_PIN, RED_BUTTON_PIN, FREQ_RED},
     {BLUE_LED_PIN, BLUE_BUTTON_PIN, FREQ_BLUE},
-    {GREEN_LED_PIN, GREEN_BUTTON_PIN, FREQ_GREEN},
-    {YELLOW_LED_PIN, YELLOW_BUTTON_PIN, FREQ_YELLOW}};
+    {GREEN_LED_PIN, GREEN_BUTTON_PIN, FREQ_GREEN}};
 
 bool add_to_sequence(Color color);
 void reset_game();
